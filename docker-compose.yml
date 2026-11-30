@@ -1,0 +1,17 @@
+services:
+  engram-db:
+    image: pgvector/pgvector:pg16
+    container_name: zenith-engram-db
+    environment:
+      POSTGRES_USER: engram
+      POSTGRES_PASSWORD: engram
+      POSTGRES_DB: engram
+    ports:
+      - "127.0.0.1:5435:5432"
+    volumes:
+      - engram_pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    restart: unless-stopped
+
+volumes:
+  engram_pgdata:
